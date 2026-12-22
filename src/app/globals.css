@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  --bg-page: #ffffff;
+  --bg-subtle: #f5f6f8;
+  --bg-contrast: #111111;
+  --ink-primary: #111111;
+  --ink-secondary: #4a4a4a;
+  --ink-muted: #666666;
+  --ink-on-contrast: #f5f1e9;
+  --ink-on-contrast-muted: rgba(245, 241, 233, 0.72);
+  --border-hairline: rgba(17, 17, 17, 0.13);
+  --border-grid: rgba(17, 17, 17, 0.055);
+  --border-contrast: rgba(245, 241, 233, 0.16);
+  --accent-sage: #dde4c3;
+  --nav-frost: rgba(255, 255, 255, 0.84);
+  --bar-fill: #111111;
+  --bar-track: rgba(17, 17, 17, 0.1);
+  --footer-mist-top: #ffffff;
+  --footer-mist-mid: #dfe6ee;
+  --footer-mist-bottom: #bccbe0;
+  --watermark-color: rgba(17, 17, 17, 0.08);
+}
+
+[data-theme="dark"] {
+  --bg-page: #0c0d10;
+  --bg-subtle: #14161c;
+  --bg-contrast: #151820;
+  --ink-primary: #f5f1e9;
+  --ink-secondary: #c7c5be;
+  --ink-muted: #8f939e;
+  --ink-on-contrast: #f5f1e9;
+  --ink-on-contrast-muted: rgba(245, 241, 233, 0.7);
+  --border-hairline: rgba(245, 241, 233, 0.14);
+  --border-grid: rgba(245, 241, 233, 0.045);
+  --border-contrast: rgba(245, 241, 233, 0.16);
+  --accent-sage: #dde4c3;
+  --nav-frost: rgba(12, 13, 16, 0.84);
+  --bar-fill: #dde4c3;
+  --bar-track: rgba(245, 241, 233, 0.12);
+  --footer-mist-top: #0c0d10;
+  --footer-mist-mid: #141923;
+  --footer-mist-bottom: #1a2130;
+  --watermark-color: rgba(245, 241, 233, 0.06);
+}
+
+@theme inline {
+  --color-page: var(--bg-page);
+  --color-subtle: var(--bg-subtle);
+  --color-contrast: var(--bg-contrast);
+  --color-ink: var(--ink-primary);
+  --color-muted: var(--ink-muted);
+  --color-sage: var(--accent-sage);
+
+  --font-sans: var(--font-sans-family), system-ui, sans-serif;
+  --font-display: var(--font-sans-family), system-ui, sans-serif;
+  --font-mono: var(--font-mono-family), ui-monospace, monospace;
+}
+
+html {
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+  font-family: var(--font-sans-family), system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+::selection {
+  background-color: #dde4c3;
+  color: #111111;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 3px;
+}
+
+.dark-surface :focus-visible {
+  outline-color: #dde4c3;
+}
+
+.font-metric {
+  font-family: var(--font-mono-family), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Adaptive 4-column architectural grid hairlines */
+.arch-grid {
+  background-image: linear-gradient(
+    to right,
+    var(--border-grid) 1px,
+    transparent 1px
+  );
+  background-size: 25% 100%;
+  background-position: left top;
+}
+
+/* Smooth horizontal editorial hover wash */
+.wash-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.wash-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: #111111;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.wash-btn:hover::before,
+.wash-btn:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.wash-btn-sage::before {
+  background-color: #dde4c3;
+}
+
+@keyframes blink-cursor {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-caret {
+  animation: blink-cursor 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-caret {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 11mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f1d32 !important;
+    scroll-behavior: auto !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .resume-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+}
